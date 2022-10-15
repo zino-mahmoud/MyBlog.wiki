@@ -4,7 +4,7 @@
 to create the project in the base directory
 
 ```
-npm create svelte@latest
+npm create svelte@latest MyBlog
 Need to install the following packages:
   create-svelte@2.0.0-next.184
 Ok to proceed? (y) y
@@ -42,5 +42,7 @@ start the dev server
 npm run dev -- --open
 ```
 open your browser and navigate to `http://localhost:5173`
+
 you should see something like this:
 
+![sveltekit Welcome Page](images/sveltekit_web.png)
