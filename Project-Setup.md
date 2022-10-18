@@ -1,10 +1,10 @@
-# Sveltekit Setup
+# Setup Sveltekit project
 > SvelteKit is a framework for building web applications of all sizes, with a beautiful development experience and flexible filesystem-based routing.
-## Setup Sveltekit project
+
 to create the project in the base directory
 
 ```
-npm create svelte@latest MyBlog
+npm create svelte@latest
 Need to install the following packages:
   create-svelte@2.0.0-next.184
 Ok to proceed? (y) y
@@ -37,6 +37,7 @@ install sveltekit dependencies
 ```
 npm install
 ```
+## Test Sveltekit app
 start the dev server
 ```
 npm run dev -- --open
@@ -46,3 +47,171 @@ open your browser and navigate to `http://localhost:5173`
 you should see something like this:
 
 ![sveltekit Welcome Page](images/sveltekit_web.png)
+
+# Setup Tailwindcss
+>Tailwind CSS is a utility-first CSS framework designed to enable users to create applications faster and easier.
+
+instal Tailwindcss using svelte-adder
+``` 
+npx svelte-add@latest tailwindcss
+npm install
+```
+## Test Tailwind 
+Add a tailwind class to svelte's main page `src/routes/+page.svelte`
+
+```
+<h1 class="bg-red-600">Welcome to SvelteKit</h1>
+```
+you should see something like this on the webpage:
+
+![Svelte git red background](images/sveltekit_red_bg.png)
+
+# Setup vitest
+> Vitest is a blazing fast unit test framework powered by Vite.
+
+Add vitest to project
+
+```
+npm add -D vitest
+```
+
+to run the tests add the following scripts to your `package.json`
+
+```
+{
+  "scripts": {
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage"
+  }
+}
+```
+
+## Test vitest 
+Add a new `test` folder in `src` and add a new file `firstTest.test.ts` to it.
+
+```
+import { describe, expect, it } from 'vitest'
+
+describe('testing the tests', () => {
+    it('should return true', () => {
+        expect(true).toBeTruthy();
+    });
+});
+```
+
+now run the tests using the script we added before.
+
+```
+npm run test
+```
+
+you should see somehting like this:
+
+```
+src/test/firstTest.test.ts (1)
+
+Test Files  1 passed (1)
+     Tests  1 passed (1)
+  Start at  18:55:59
+  Duration  845ms (transform 387ms, setup 0ms, collect 32ms, tests 3ms)
+```
+
+# Setup Histoire
+
+> Histoire is a tool to generate stories applications (or "books").
+
+Install needed dependencies
+```
+npm i -D histoire @histoire/plugin-svelte
+```
+
+Add Histoire configuration to `vite.config.ts`
+```
+import { HstSvelte } from '@histoire/plugin-svelte';
+
+const config: UserConfig = {
+	//...,
+	histoire: {
+		plugins: [HstSvelte()]
+	}
+};
+```
+To be able to use Sveltekit's `$lib` we need to explicitly add the Sveltekit import alias to the Vite config.
+
+So `vite.config.ts` will look like this:
+```
+import { HstSvelte } from '@histoire/plugin-svelte';
+import { fileURLToPath, URL } from 'url';
+
+const config: UserConfig = {
+	//...,
+	histoire: {
+		plugins: [HstSvelte()],
+		vite: {
+			resolve: {
+				alias: {
+					$lib: fileURLToPath(new URL('./src/lib', import.meta.url)),
+				}
+			}
+		}
+	}
+};
+```
+> Make sure to add the `lib` folder in `src` if you didn't already.
+
+Add Histoire scripts to `package.json`
+```
+{
+  "scripts": {
+    "story:dev": "histoire dev",
+    "story:build": "histoire build",
+    "story:preview": "histoire preview"
+  }
+}
+```
+## Histoire / Tailwind support
+To be able to preview tailwindcss classes in Histoire, we need to include it.
+
+First create a `src/histoire-setup.ts` with the following content.
+```
+import './app.postcss';
+```
+Then add the setup script to Histoire config in `vite.config.ts`
+```
+const config: UserConfig = {
+	//...,
+	histoire: {
+		//...,
+		setupFile: './src/histoire-setup.ts',
+		//...
+	}
+};
+```
+## Test Histoire
+Add a test component in the `src/lib` folder.
+```
+<div class="bg-red-600">Test story</div>
+```
+Create a new `src/stories` folder and add a new story `testStory.story.svelte`
+```
+<script lang="ts">
+	import type { Hst } from '@histoire/plugin-svelte';
+	import TestComponents from '$lib/testComponents.svelte';
+
+	export let Hst: Hst;
+</script>
+
+<Hst.Story>
+	<TestComponents/>
+</Hst.Story>
+```
+
+> Notice the story is importing Svelte component using the `$lib` path.
+
+Now run Histoire using the `story:dev` script:
+```
+npm run story:dev
+```
+
+you should see something like this:
+![Histoire](images/histoire.png)
