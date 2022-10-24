@@ -116,6 +116,30 @@ Test Files  1 passed (1)
   Duration  845ms (transform 387ms, setup 0ms, collect 32ms, tests 3ms)
 ```
 
+# Setup Cypress
+> Cypress testing is a JavaScript-based end-to-end framework for modern web test automation.
+
+Add Cypress to project
+```
+npm install -D cypress
+```
+
+Open cypress Desktop
+```
+npx cypress open
+```
+
+## Configure E2E Testing
+> E2E or end-to-end testing is a methodology used for ensuring that applications behave as expected and that the flow of data is maintained for all kinds of user tasks and processes
+
+![cypress desktop app, e2e testing](images/cypress_e2e.png)
+
+Then cypress will configure the project to use e2e tests automatically.
+
+![cypress e2e testing, configurations](images/cypress_e2e_configs.png)
+
+> As component testing is not yet configured for sveltekit, we will skip component testing.
+
 # Setup Histoire
 
 > Histoire is a tool to generate stories applications (or "books").
