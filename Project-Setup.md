@@ -1,9 +1,9 @@
 # Setup Sveltekit project
-> SvelteKit is a framework for building web applications of all sizes, with a beautiful development experience and flexible filesystem-based routing.
+> SvelteKit is a framework for building web applications of all sizes, with a beautiful development experience and flexible folder-based routing.
 
 to create the project in the base directory
 
-```
+```bash
 npm create svelte@latest
 Need to install the following packages:
   create-svelte@2.0.0-next.184
@@ -34,12 +34,12 @@ Your project is ready!
   https://github.com/sveltejs/prettier-plugin-svelte#options
 ```
 install sveltekit dependencies
-```
+```bash
 npm install
 ```
 ## Test Sveltekit app
 start the dev server
-```
+```bash
 npm run dev -- --open
 ```
 open your browser and navigate to `http://localhost:5173`
@@ -52,14 +52,14 @@ you should see something like this:
 >Tailwind CSS is a utility-first CSS framework designed to enable users to create applications faster and easier.
 
 instal Tailwindcss using svelte-adder
-``` 
+```bash
 npx svelte-add@latest tailwindcss
 npm install
 ```
 ## Test Tailwind 
 Add a tailwind class to svelte's main page `src/routes/+page.svelte`
 
-```
+```html
 <h1 class="bg-red-600">Welcome to SvelteKit</h1>
 ```
 you should see something like this on the webpage:
@@ -71,13 +71,13 @@ you should see something like this on the webpage:
 
 Add vitest to project
 
-```
+```bash
 npm add -D vitest
 ```
 
 to run the tests add the following scripts to your `package.json`
 
-```
+```json
 {
   "scripts": {
     "test": "vitest",
@@ -89,7 +89,7 @@ to run the tests add the following scripts to your `package.json`
 ## Test vitest 
 Add a new `test` folder in `src` and add a new file `firstTest.test.ts` to it.
 
-```
+```ts
 import { describe, expect, it } from 'vitest'
 
 describe('testing the tests', () => {
@@ -101,13 +101,13 @@ describe('testing the tests', () => {
 
 now run the tests using the script we added before.
 
-```
+```bash
 npm run test
 ```
 
 you should see somehting like this:
 
-```
+```bash
 src/test/firstTest.test.ts (1)
 
 Test Files  1 passed (1)
@@ -120,13 +120,23 @@ Test Files  1 passed (1)
 > Cypress testing is a JavaScript-based end-to-end framework for modern web test automation.
 
 Add Cypress to project
-```
+```bash
 npm install -D cypress
 ```
 
 Open cypress Desktop
-```
+```bash
 npx cypress open
+```
+or add script to `package.json`
+```json
+"scripts": {
+	"cypress:open": "cypress open"
+}
+```
+and run it using
+```bash
+npm run cypress:open
 ```
 
 ## Configure E2E Testing
@@ -145,16 +155,15 @@ Then cypress will configure the project to use e2e tests automatically.
 > Histoire is a tool to generate stories applications (or "books").
 
 Install needed dependencies
-```
+```bash
 npm i -D histoire @histoire/plugin-svelte
 ```
 
 Add Histoire configuration to `vite.config.ts`
-```
+```ts
 import { HstSvelte } from '@histoire/plugin-svelte';
 
 const config: UserConfig = {
-	//...,
 	histoire: {
 		plugins: [HstSvelte()]
 	}
@@ -163,12 +172,11 @@ const config: UserConfig = {
 To be able to use Sveltekit's `$lib` we need to explicitly add the Sveltekit import alias to the Vite config.
 
 So `vite.config.ts` will look like this:
-```
+```ts
 import { HstSvelte } from '@histoire/plugin-svelte';
 import { fileURLToPath, URL } from 'url';
 
 const config: UserConfig = {
-	//...,
 	histoire: {
 		plugins: [HstSvelte()],
 		vite: {
@@ -184,7 +192,7 @@ const config: UserConfig = {
 > Make sure to add the `lib` folder in `src` if you didn't already.
 
 Add Histoire scripts to `package.json`
-```
+```json
 {
   "scripts": {
     "story:dev": "histoire dev",
@@ -197,27 +205,24 @@ Add Histoire scripts to `package.json`
 To be able to preview tailwindcss classes in Histoire, we need to include it.
 
 First create a `src/histoire-setup.ts` with the following content.
-```
+```ts
 import './app.postcss';
 ```
 Then add the setup script to Histoire config in `vite.config.ts`
-```
+```ts
 const config: UserConfig = {
-	//...,
 	histoire: {
-		//...,
 		setupFile: './src/histoire-setup.ts',
-		//...
 	}
 };
 ```
 ## Test Histoire
 Add a test component in the `src/lib` folder.
-```
+```html
 <div class="bg-red-600">Test story</div>
 ```
 Create a new `src/stories` folder and add a new story `testStory.story.svelte`
-```
+```svelte
 <script lang="ts">
 	import type { Hst } from '@histoire/plugin-svelte';
 	import TestComponents from '$lib/testComponents.svelte';
@@ -233,9 +238,27 @@ Create a new `src/stories` folder and add a new story `testStory.story.svelte`
 > Notice the story is importing Svelte component using the `$lib` path.
 
 Now run Histoire using the `story:dev` script:
-```
+```bash
 npm run story:dev
 ```
 
 you should see something like this:
 ![Histoire](images/histoire.png)
+
+# Setup mysql Database
+Windows mysql installer https://www.mysql.com/downloads/
+
+Start `MySql` server
+```bash
+'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe' --console
+```
+
+Open MySql `Shell` to create a new Database
+```sql
+\sql
+\connect root@localhost:3306
+```
+Create a new `Database`
+```sql
+CREATE DATABASE MyBlog
+```
